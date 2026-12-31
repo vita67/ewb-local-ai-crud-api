@@ -220,3 +220,52 @@ curl http://127.0.0.1:8000/ai/history
   - Check what is using port 8000 (`sudo lsof -i :8000`) or stop the existing Uvicorn/systemd process before starting a new one.
 - **Database not found or permission issues**:
   - Ensure `WorkingDirectory` in `local-ai-api.service` points to `/home/dell/local-ai-api` so `sqlite:///./app.db` resolves to the project root.
+
+---
+
+## Author Details
+
+**Project Developer:** V Rashmi
+
+**Project Title:** Local AI-Powered CRUD API
+
+**Project Type:** EWB Python With AI Internship Mini Project
+
+---
+
+## Why Llama 3.2 1B?
+
+We selected the Llama 3.2 1B model because:
+
+- It is lightweight and requires fewer system resources.
+- It can run locally using Ollama.
+- It provides responses without depending on external cloud AI APIs.
+- It is suitable for our laptop's available 16 GB RAM.
+- It supports privacy-friendly local AI processing.
+
+---
+
+## Challenges Faced and Solutions
+
+**Challenge:** Initially, the systemd service configuration used an incorrect project directory path.
+
+**Solution:** We corrected the `WorkingDirectory` and `ExecStart` paths to point to the project inside Ubuntu WSL. After reloading systemd, the service started successfully.
+
+We also configured `Restart=always` to automatically restart the application if it stops unexpectedly.
+
+---
+
+## Project Screenshots
+
+The following screenshots demonstrate the implementation and testing:
+
+1. `01-ollama-model.png` – Ollama model and response.
+2. `02-swagger-endpoints.png` – Available API endpoints.
+3. `03-swagger-success.png` – Successful note creation.
+4. `04-ai-ask.png` – Local AI question and answer.
+5. `04-service-auto-restart.png` – Service restart evidence.
+6. `05-ai-history.png` – Stored AI conversation history.
+7. `06-service-status.png` – Systemd service status.
+8. `07-auto-restart.png` – Automatic restart verification.
+9. `08-journalctl-logs.png` – Application service logs.
+
